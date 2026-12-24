@@ -1,129 +1,46 @@
 {
-  modInfo:
-  {
+  modInfo: {
     id: OPgear
-    name: The OP Gear
+    name: "The OP Gear"
     authors: Murf
-    version: "0.5"
+    version: "1.0"
     preview: treasurechestpic
-    description: "OP = OverPowered. If you die while using this, it's your fault."
-	defaultLang: en
-  },
-  imageData:[
-    {
-		id: treasurechestpic
-		file: OPgear/modPreview.png
-    }
-	{
-		id: OPGuy_sprite_1
-		file: OPgear/OP_sprite.png
-	}
-	{
-		id: OPGuy_face_1
-		file: OPgear/OP_face.png
-	}
-	{
-		id: OPGuy_face_1_end.png
-		type: slotted
-		file: OPgear/OP_face_end.png
-	}
-	{
-		id: miniSprite_1
-		file: OPgear/OP_minisprite.png
-	}
-	{
-		id: it_chest_essential.png
-		file: OPgear/it_chest_essential.png
-    }
-	{
-		id: it_chest_gear.png
-		file: OPgear/it_chest_gear.png
-    }
-	{
-		id: it_chest_extras.png
-		file: OPgear/it_chest_extras.png
-    }
-	{
-		id: it_opglasses.png
-		file: OPgear/it_opglasses.png
-    }
-	{
-		id: it_opwatch.png
-		file: OPgear/it_opwatch.png
-    }
-	{
-		id: it_opchoc.png
-		file: OPgear/it_opchoc.png
-    }
-	{
-		id: it_radar.png
-		file: OPgear/it_radar.png
-    }
-	{
-		id: it_opportal.png
-		file: OPgear/it_opportal.png
-    }
-	{
-		id: greenbomb.png
-		file: OPgear/greenbomb.png
-    }
-	{
-		id: doombomb.png
-		file: OPgear/doombomb.png
-    }
-	{
-		id: it_food_bag.png
-		file: OPgear/food.png
-    }
-	{
-		id: it_essential_bag.png
-		file: OPgear/essential_bag.png
-    }
-	{
-		id: it_shrooms_bag.png
-		file: OPgear/mushroom.png
-    }
-	{
-		id: it_extras_bag.png
-		file: OPgear/extras_bag.png
-    }
-	{
-		id: it_guns_bag.png
-		file: OPgear/it_guns_bag.png
-    }
-	{
-		id: it_pages_bag.png
-		file: OPgear/pages.png
-    }
-	{
-		id: it_treasure_bag.png
-		file: OPgear/treasure.png
-    }
-	{
-		id: it_eggs_bag.png
-		file: OPgear/eggs.png
-    }
-	{
-		id: it_music_bag.png
-		file: OPgear/music.png
-    }
-	{
-		id: it_quest_bag.png
-		file: OPgear/coins.png
-    }
-],
-  modEntries:[
-	{
-		import: \OPgear\characters.hjson
-	}
+    description: "OP = OverPowered. Streamlined Master OP Chest, 4 consolidated bags, upgraded OP gear, and 8 playable OP explorers. If you die while using this, it's your fault."
+    defaultLang: en
+  }
 
-	{
-		import: \OPgear\items.hjson
-	}
+  imageData: [
+    # Mod preview
+    { id: "treasurechestpic",       file: "OPgear/modPreview.png" }
 
-	{
-		import: \OPgear\events.hjson
-	}
+    # Original OP Character & OP Dude sprites
+    { id: "OPGuy_sprite_1",         file: "OPgear/OP_sprite.png" }
+    { id: "OPGuy_face_1",           file: "OPgear/OP_face.png" }
+    { id: "OPGuy_face_1_end.png",   type: "slotted", file: "OPgear/OP_face_end.png" }
+    { id: "miniSprite_1",           file: "OPgear/OP_minisprite.png" }
 
-	]
+    # Master OP Chest
+    { id: "it_opchest.png",         file: "OPgear/it_opchest.png" }
+
+    # 4 Consolidated OP Bags
+    { id: "it_essential_bag.png",   file: "OPgear/essential_bag.png" }
+    { id: "it_guns_bag.png",        file: "OPgear/it_guns_bag.png" }
+    { id: "it_pages_bag.png",       file: "OPgear/pages.png" }
+    { id: "it_treasure_bag.png",    file: "OPgear/treasure.png" }
+
+    # OP Gear & Bombs
+    { id: "it_opglasses.png",       file: "OPgear/it_opglasses.png" }
+    { id: "it_opwatch.png",         file: "OPgear/it_opwatch.png" }
+    { id: "it_opchoc.png",          file: "OPgear/it_opchoc.png" }
+    { id: "it_radar.png",           file: "OPgear/it_radar.png" }
+    { id: "it_opportal.png",        file: "OPgear/it_opportal.png" }
+    { id: "doombomb.png",           file: "OPgear/doombomb.png" }
+    { id: "greenbomb.png",          file: "OPgear/greenbomb.png" }
+  ]
+
+  modEntries: [
+    { import: OPgear/characters.hjson }
+    { import: OPgear/items.hjson }
+    { import: OPgear/events.hjson }
+  ]
 }

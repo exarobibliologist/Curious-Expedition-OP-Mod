@@ -1,547 +1,241 @@
 [
-	{
-		id: it-opchest-essential
-		name: Chest of Bags
-		description: "Chest of Holding that drops bags of holding. Never run out of the things you need."
-		sprite: it_chest_essential.png
-		value: {base: 0, mission: 0, polarStation: 0, village: 0, karma: 0}
-		noWeight: true
-		maxStack: 500
-		bonus: {capacity: 30}
-	    noBonusStacking: true
-		useEvents:
-			{
-			items:{il-opchest-get: 4}
-			removeItem : true
-			}
-	}
-	
-	{
-		id: it-opchest-bombs
-		name: Chest of Bombs
-		description: "Chest of Holding that drops modded bombs and dynamite"
-		sprite: it_chest_extras.png
-		value: {base: 0, mission: 0, polarStation: 0, village: 0, karma: 0}
-		noWeight: true
-		maxStack: 500
-		bonus: {capacity: 30}
-	    noBonusStacking: true
-		useEvents:
-			{
-			items:{il-bombchest-get: 4}
-			removeItem : true
-			}
-	}
+  # ============================================================================
+  # MASTER OP CHEST
+  # Single reusable chest that replaces the old 3-chest system.
+  # Opens an interactive category menu with loot pickers for every item in game.
+  # ============================================================================
+  {
+    id: it-opchest
+    name: "Master OP Chest"
+    description: "+50 Capacity. Reusable Chest of Holding: click to browse and hand-pick OP gear, consolidated bags, or any item in the game."
+    sprite: it_opchest.png
+    debugCategory: Modding
+    value: { base: 0, mission: 0, polarStation: 0, village: 0, karma: 0 }
+    noWeight: true
+    maxStack: 500
+    bonus: { capacity: 50 }
+    noBonusStacking: true
+    useEvents: evt-opchest-menu
+  }
 
-	{
-		id: it-opchest-gear
-		name: Chest of Gear
-		description: "Chest of Holding that drops OPglasses, OPwatch, OPchoc, OPradar, and OP Portals"
-		sprite: it_chest_gear.png
-		value: {base: 0, mission: 0, polarStation: 0, village: 0, karma: 0}
-		noWeight: true
-		maxStack: 500
-		bonus: {capacity: 30}
-	    noBonusStacking: true
-		useEvents:
-			{
-			items:{il-gearchest-get: 4}
-			removeItem : true
-			}
-	}
+  # ============================================================================
+  # CONSOLIDATED OP BAGS (4 bags replacing the old 10-bag system)
+  # ============================================================================
+  {
+    id: it-opbag-base
+    isAbstract: true
+    debugCategory: Modding
+    value: { base: 100, mission: 100, polarStation: 100, village: 100, karma: 100 }
+    noWeight: true
+    maxStack: 500
+    autoRemove: true
+  }
 
-	{
-		id: it-opglasses
-		name: OP Glasses
-		description: "+1 Augmented Reality Headset. +Score +Standing +Deactivate/Reveal Zones +Block Rivals on click"
-		sprite: it_opglasses.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		bonus: {viewDist: 1.0}
-	    noBonusStacking: true
-		useEvents: evt-opglasses-useEvent
-	}
-	
-	{
-		id: it-opwatch
-		name: OP Watch
-		description: "Smart Watch with Summoning. Bonus: Unit Count +10. Summon Unit on click."
-		sprite: it_opwatch.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		bonus: {maxUnitCount: 10}
-	    noBonusStacking: true
-		useEvents: evt-opwatch-useEvent
-	}
-	
-	{
-		id: it-opchoc
-		name: OP Chocolate
-		description: "The Everlasting Chocolate Bar. Refills Sanity to Max on click"
-		sprite: it_opchoc.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		useEvents:
-			{
-			sanity: 1000
-			health: 100
-			removeItem : false
-			}
-	}
+  {
+    id: it-opbag-supplies
+    extends: it-opbag-base
+    name: "OP Supplies Bag"
+    description: "Consolidated grab-bag of food, sanity rations, travel gear, camp tools, and trading supplies."
+    sprite: it_essential_bag.png
+    useEvents: {
+      items: { il-opbag-supplies: 5 }
+      removeItem: true
+    }
+  }
 
-	{
-		id: it-opbag-food
-		name: OP Food Bag
-		description: "Bag containing food items to restore sanity."
-		sprite: it_food_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-food: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opbag-arsenal
+    extends: it-opbag-base
+    name: "OP Arsenal Bag"
+    description: "Consolidated grab-bag of firearms, Tesla/Loki guns, melee weapons, ammo, explosives, optics, and instruments."
+    sprite: it_guns_bag.png
+    useEvents: {
+      items: { il-opbag-arsenal: 5 }
+      removeItem: true
+    }
+  }
 
-	{
-		id: it-opbag-essential
-		name: OP Essentials Bag
-		description: "Bag containing essential items for questing."
-		sprite: it_essential_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-essentials: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opbag-arcana
+    extends: it-opbag-base
+    name: "OP Arcana Bag"
+    description: "Consolidated grab-bag of all Tome Pages, mushrooms, pendulums, and arcane relics."
+    sprite: it_pages_bag.png
+    useEvents: {
+      items: { il-opbag-arcana: 5 }
+      removeItem: true
+    }
+  }
 
-	{
-		id: it-opbag-shrooms
-		name: OP Shrooms Bag
-		description: "Bag containing mushrooms. May result in addiction. Use carefully."
-		sprite: it_shrooms_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-shrooms: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opbag-treasures
+    extends: it-opbag-base
+    name: "OP Vault Bag"
+    description: "Consolidated grab-bag of golden treasures, paintings, trophies, pelts, quest items, maps, and dino/tortoise eggs."
+    sprite: it_treasure_bag.png
+    useEvents: {
+      items: { il-opbag-treasures: 5 }
+      removeItem: true
+    }
+  }
 
-	{
-		id: it-opbag-extras
-		name: OP Extras Bag
-		description: "Bag containing additional tools which may be useful to adventurers."
-		sprite: it_extras_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-extras: 5}
-			removeItem : true
-			}
-	}
+  # ============================================================================
+  # OP GEAR (Reusable signature artifacts)
+  # ============================================================================
+  {
+    id: it-opgear-base
+    isAbstract: true
+    debugCategory: Modding
+    value: { base: 100, mission: 100, polarStation: 100, village: 100, karma: 100 }
+    noWeight: true
+    maxStack: 500
+  }
 
-	{
-		id: it-opbag-guns
-		name: OP Guns Bag
-		description: "Bag containing guns. Walk softly and carry a big number of guns."
-		sprite: it_guns_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-guns: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opglasses
+    extends: it-opgear-base
+    name: "OP Glasses"
+    description: "+1 View Distance. Click (reusable) for +10 Map Score, +100 Standing, +100 Funds, rival block, zone pacification, and location reveal."
+    sprite: it_opglasses.png
+    bonus: { viewDist: 1.0 }
+    noBonusStacking: true
+    useEvents: evt-opglasses-useEvent
+  }
 
-	{
-		id: it-opbag-pages
-		name: OP Tome Pages Bag
-		description: "Bag containing Tome Pages."
-		sprite: it_pages_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-tomePages: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opwatch
+    extends: it-opgear-base
+    name: "OP Watch"
+    description: "+10 Max Party Size. Click (reusable) to summon a companion, pack mount, or combat beast."
+    sprite: it_opwatch.png
+    bonus: { maxUnitCount: 10 }
+    noBonusStacking: true
+    useEvents: evt-opwatch-useEvent
+  }
 
-	{
-		id: it-opbag-treasure
-		name: OP Treasure Bag
-		description: "Bag containing treasure. You know, the shiny stuff everyone is after."
-		sprite: it_treasure_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-treasure: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opchoc
+    extends: it-opgear-base
+    name: "OP Chocolate"
+    description: "The Everlasting Chocolate Bar. Click (reusable) to instantly restore full Sanity and Health."
+    sprite: it_opchoc.png
+    useEvents: {
+      sanity: 1000
+      health: 100
+      removeItem: false
+    }
+  }
 
-	{
-		id: it-opbag-eggs
-		name: OP Eggs Bag
-		description: "Bag containing tortoise and raptor eggs. It's an Eggs Bag, not an Eggs Box."
-		sprite: it_eggs_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-eggs: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opradar
+    extends: it-opgear-base
+    name: "OP Radar"
+    description: "Reusable quest scanner. Click to reveal Golden Seals and the Golden Pyramid."
+    sprite: it_radar.png
+    useEvents: {
+      removeItem: false
+      playSound: sfx_combat_fangs_1
+      partyEvents: [
+        {
+          optional: true
+          posTile: { locationKnown: false, locationFlags: +goldenSeal, tileFlags: -mapped }
+          setTileFlags: +mapped
+          revealTiles: { radius: 10, location: true, centerCam: false }
+        }
+        {
+          optional: true
+          posTile: { locationKnown: false, locationFlags: +goldenSeal, tileFlags: -mapped }
+          setTileFlags: +mapped
+          revealTiles: { radius: 10, location: true, centerCam: false }
+        }
+        {
+          optional: true
+          posTile: { locationKnown: false, locationFlags: +goldenSeal, tileFlags: -mapped }
+          setTileFlags: +mapped
+          revealTiles: { radius: 10, location: true, centerCam: false }
+        }
+        {
+          optional: true
+          posTile: { locationFlags: +goldenTemple }
+          revealTiles: { radius: 10, location: true, centerCam: false }
+        }
+      ]
+    }
+  }
 
-	{
-		id: it-opbag-music
-		name: OP Music Bag
-		description: "Bag containing musical instruments."
-		sprite: it_music_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-music: 5}
-			removeItem : true
-			}
-	}
+  {
+    id: it-opportal
+    extends: it-opgear-base
+    name: "OP Portal Gun"
+    description: "Reusable dimensional portal gun. Boldly going where everyone has gone before—infinite worlds to explore."
+    sprite: it_opportal.png
+    useEvents: {
+      addLocation: { ref: loc-portal, range: ..3 }
+      playSound: sfx_tomePage_var1 sfx_tomePage_var2 sfx_tomePage_var3
+      removeItem: false
+    }
+  }
 
-	{
-		id: it-opbag-quest
-		name: OP Quest Bag
-		description: "Bag containing quest items for easy completion."
-		sprite: it_quest_bag.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		autoRemove: true
-		useEvents:
-			{
-			items:{il-opbag-quest: 5}
-			removeItem : true
-			}
-	}
+  # ============================================================================
+  # OP BOMBS (Long-range terraforming explosives with no standing penalty)
+  # ============================================================================
+  {
+    id: it-opbomb-base
+    isAbstract: true
+    debugCategory: utility
+    tempDice: dc-dynamite
+    maxDice: 10
+    value: { base: 10, karma: 1 }
+    noWeight: true
+    isWeapon: true
+    maxStack: 500
+  }
 
-	{
-		id: it-opradar
-		name: OP Radar
-		description: Reveals Quest Locations when used
-		sprite: it_radar.png
-		maxStack: 500
-		noWeight: true
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		useEvents:
-				{
-				removeItem: true
-				playSound: sfx_combat_fangs_1
-				partyEvents:
-							[
-								{
-								optional: true
-								posTile: {locationKnown: false, locationFlags: +goldenSeal, tileFlags: -mapped}
-								setTileFlags: +mapped
-								revealTiles: {radius: 10, location: true, centerCam: false}
-								}
-								{
-								optional: true
-								posTile: {locationKnown: false, locationFlags: +goldenSeal, tileFlags: -mapped}
-								setTileFlags: +mapped
-								revealTiles: {radius: 10, location: true, centerCam: false}
-								}
-								{
-								optional: true
-								posTile: {locationKnown: false, locationFlags: +goldenSeal, tileFlags: -mapped}
-								setTileFlags: +mapped
-								revealTiles: {radius: 10, location: true, centerCam: false}
-								}
-								{
-								optional: true
-								posTile: {locationFlags: +goldenTemple}
-								revealTiles: {radius: 10, location: true, centerCam: false}
-								}
-							]
-				}
-	}
+  {
+    id: it-doombomb
+    extends: it-opbomb-base
+    name: "Doom Bomb"
+    description: "Long-range demolition charge (no standing penalty). Blasts mountains, rivers, and void into scorched earth."
+    sprite: doombomb.png
+    useEvents: evt-doombomb-use
+  }
 
-	{
-		id: it-opportal
-		name: OP Portal Gun
-		description: "Boldly going where everyone has gone before"
-		sprite: it_opportal.png
-		value: {base: 100, mission: 100, polarStation: 100, village: 100, karma: 100}
-		noWeight: true
-		maxStack: 500
-		useEvents:
-			{
-				addLocation: {ref: loc-portal, range: ..3}
-				playSound: sfx_tomePage_var1 sfx_tomePage_var2 sfx_tomePage_var3
-				removeItem: true
-			}
-	}
+  {
+    id: it-greenbomb
+    extends: it-opbomb-base
+    name: "Green Bomb"
+    description: "Gonzo Science: long-range eco-explosive (no standing penalty) that turns mountains, swamps, and void into lush grassland."
+    sprite: greenbomb.png
+    useEvents: evt-greenbomb-use
+  }
 
-	{
-		id: it-doombomb
-		name: Doom Bomb
-		description: "Big Badda Boom Beta - Blazing Bright then Breathtaking Burning Barbecue"
-		sprite: doombomb.png
-		debugCategory: utility
-		tempDice: dc-dynamite
-		maxDice: 10
-		value: {base: 10, karma: 1}
-		noWeight: true
-		isWeapon: true
-		maxStack: 500
-			useEvents:
-				{
-				posPunch:
-						{
-					radius: {base: 0, bonus: dynamiteBonus}
-					maxRange: 50
-						}
-				playSound: sfx_explosion_1
-				partyEvents:
-						[
-							{
-								optional: true
-								reqTileFlags: +mountain
-								incAchievement: ach-explode-mountains
-							}
-							{
-								optional: true
-								reqTiles: [tl-volcano-active]
-								incAchievement: ach-volcano-explosion
-							}
-							{
-								replaceTiles:
-									{
-										range: {base: 0, bonus: dynamiteBonus}
-										old:
-											[
-												tl-mountain
-												tl-corrupted-mountain
-												tl-volcano-active
-												tl-volcano-inactive
-												tl-grass
-												tl-grass-bushes
-												tl-grass-stoneForest
-												tl-dry
-												tl-dry-jungle-thick
-												tl-dry-jungle-light
-												tl-dry-stoneForest
-												tl-jungle-thick
-												tl-jungle-light
-												tl-hill
-												tl-desert
-												tl-cactusForest
-												tl-swamp
-												tl-scorchedEarth
-												tl-desert-stoneForest
-												tl-giantMushrooms
-												tl-glacier-land
-												tl-crystalForest
-												tl-frozenPlains
-												tl-snowForest
-												tl-deepSnow
-												tl-packIce
-												tl-plateau
-												tl-void
-												tl-pit-desert
-												tl-pit-dry
-												tl-pit-grass
-												tl-river-shallow
-												tl-river
-												tl-corrupted-plains
-												tl-corrupted-river
-												tl-corrupted-mountain
-												tl-sulfur-swamp
-												tl-sulfur-shallow
-												tl-sulfur
-											]
-										new: tl-scorchedEarth
-									}
-							}
-						]
-				replaceLocations:
-					[
-						{oldFlags: -mountain -settlement, range: {base: 0, bonus: dynamiteBonus}}
-						{oldFlags: +mountain +secret, new: loc-blessingTemple-secret, range: {base: 0, bonus: dynamiteBonus}}
-						{oldFlags: +mountain -secret, range: {base: 0, bonus: dynamiteBonus}}
-					]
-				particle:
-					[
-						pt-explosion-rock
-						pt-explosion-ring
-						pt-explosion-core-1
-						pt-explosion-core-2
-						pt-explosion-core-3
-						pt-explosion-core-4
-						pt-explosion-spark
-					]
-				camShake: {power: 15, length: 0.3}
-				chat: cl-item-dynamite
-				removeItem: true
-				select: {reqDifficulty: 1..}
-				}
-	}
-
-	{
-		id: it-greenbomb
-		name: Green Bomb
-		description: "Gonzo Science = Can you use dynamite to plant grass seeds over a wide area?"
-		sprite: greenbomb.png
-		debugCategory: utility
-		tempDice: dc-dynamite
-		maxDice: 10
-		value: {base: 10, karma: 1}
-		noWeight: true
-		isWeapon: true
-		maxStack: 500
-			useEvents:
-				{
-				posPunch:
-						{
-					radius: {base: 0, bonus: dynamiteBonus}
-					maxRange: 50
-						}
-				playSound: sfx_explosion_1
-				partyEvents:
-						[
-							{
-								optional: true
-								reqTileFlags: +mountain
-								incAchievement: ach-explode-mountains
-							}
-							{
-								optional: true
-								reqTiles: [tl-volcano-active]
-								incAchievement: ach-volcano-explosion
-							}
-							{
-								replaceTiles:
-									{
-										range: {base: 0, bonus: dynamiteBonus}
-										old:
-											[
-												tl-mountain
-												tl-corrupted-mountain
-												tl-volcano-active
-												tl-volcano-inactive
-												tl-grass
-												tl-grass-bushes
-												tl-grass-stoneForest
-												tl-dry
-												tl-dry-jungle-thick
-												tl-dry-jungle-light
-												tl-dry-stoneForest
-												tl-jungle-thick
-												tl-jungle-light
-												tl-hill
-												tl-desert
-												tl-cactusForest
-												tl-swamp
-												tl-scorchedEarth
-												tl-desert-stoneForest
-												tl-giantMushrooms
-												tl-glacier-land
-												tl-crystalForest
-												tl-frozenPlains
-												tl-snowForest
-												tl-deepSnow
-												tl-packIce
-												tl-plateau
-												tl-void
-												tl-pit-desert
-												tl-pit-dry
-												tl-pit-grass
-												tl-river-shallow
-												tl-river
-												tl-corrupted-plains
-												tl-corrupted-river
-												tl-corrupted-mountain
-												tl-sulfur-swamp
-												tl-sulfur-shallow
-												tl-sulfur
-											]
-										new: tl-grass
-									}
-							}
-						]
-				replaceLocations:
-					[
-						{oldFlags: -mountain -settlement, range: {base: 0, bonus: dynamiteBonus}}
-						{oldFlags: +mountain +secret, new: loc-blessingTemple-secret, range: {base: 0, bonus: dynamiteBonus}}
-						{oldFlags: +mountain -secret, range: {base: 0, bonus: dynamiteBonus}}
-					]
-				particle:
-					[
-						pt-explosion-rock
-						pt-explosion-ring
-						pt-explosion-core-1
-						pt-explosion-core-2
-						pt-explosion-core-3
-						pt-explosion-core-4
-						pt-explosion-spark
-					]
-				camShake: {power: 15, length: 0.3}
-				chat: cl-item-dynamite
-				removeItem: true
-				select: {reqDifficulty: 1..}
-				}
-	}
-
-	{
-		targetId: +il-harbor-rations::items
-		it-opchest-essential:1, it-opchest-bombs:1, it-opchest-gear:1
-		slots: 500
-	}
-	{
-		targetId: +il-trade-slaver::items
-		it-opchest-essential:1, it-opchest-bombs:1, it-opchest-gear:1
-		slots: 500
-	}
-	{
-		targetId: +il-trade-mission::items
-		it-opchest-essential:1, it-opchest-bombs:1, it-opchest-gear:1
-		slots: 500
-	}
-	{
-		targetId: +il-trade-shamanHut::items
-		it-opchest-essential:1, it-opchest-bombs:1, it-opchest-gear:1
-		slots: 500
-	}
-	{
-		targetId: +il-trade-polarStation-equipment::items
-		it-opchest-essential:1, it-opchest-bombs:1, it-opchest-gear:1
-		slots: 500
-	}
+  # ============================================================================
+  # SHOP & HARBOR AVAILABILITY
+  # Makes the Master OP Chest freely obtainable by any explorer (vanilla or OP).
+  # ============================================================================
+  {
+    targetId: +il-harbor-rations::items
+    it-opchest: 1
+    slots: 500
+  }
+  {
+    targetId: +il-trade-slaver::items
+    it-opchest: 1
+    slots: 500
+  }
+  {
+    targetId: +il-trade-mission::items
+    it-opchest: 1
+    slots: 500
+  }
+  {
+    targetId: +il-trade-shamanHut::items
+    it-opchest: 1
+    slots: 500
+  }
+  {
+    targetId: +il-trade-polarStation-equipment::items
+    it-opchest: 1
+    slots: 500
+  }
 ]

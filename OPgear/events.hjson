@@ -1,271 +1,892 @@
 [
-	{
-		id: il-opchest-get
-		items:
-		[
-		{slots: 2, it-opbag-food: 10}
-		{slots: 2, it-opbag-essential: 10}
-		{slots: 2, it-opbag-guns: 10}
-		{slots: 2, it-opbag-shrooms: 10}
-		{slots: 2, it-opbag-pages: 10}
-		{slots: 2, it-opbag-treasure: 10}
-		{slots: 2, it-opbag-extras: 10}
-		{slots: 2, it-opbag-eggs: 10}
-		{slots: 2, it-opbag-quest: 10}
-		{slots: 2, it-opbag-music: 10}
-		]
-	}
+  # ============================================================================
+  # MASTER OP CHEST — INTERACTIVE CATEGORY MENU & LOOT PICKERS
+  # Gives deterministic, zero-bloat access to every obtainable item in the game.
+  # ============================================================================
+  {
+    id: evt-opchest-close
+    actionText: "Close"
+  }
 
-	{
-		id: il-gearchest-get
-		items:
-		[
-		{slots: 2, it-opglasses: 1}
-		{slots: 2, it-opwatch: 1}
-		{slots: 2, it-opchoc: 1}
-		{slots: 2, it-opradar: 100}
-		{slots: 1, it-opportal: 100}
-		]
-	}
+  {
+    id: evt-opchest-back
+    actionText: "Back to Master OP Chest"
+    select: evt-opchest-menu
+  }
 
-	{
-		id: il-bombchest-get
-		items:
-		[
-		{slots: 5, it-greenbomb: 100}
-		{slots: 1, it-doombomb: 100}
-		{slots: 1, it-dynamite: 100}
-		]
-	}
+  {
+    id: evt-opchest-menu
+    text: "You open the Master OP Chest. Inside lies a bottomless extradimensional armory containing every item in existence. What would you like to pull out?"
+    partyEvents: { ref: evt-setImage-nightCamp }
+    actions: [
+      evt-opchest-opgear
+      evt-opchest-sub-supplies
+      evt-opchest-sub-arsenal
+      evt-opchest-sub-arcana
+      evt-opchest-sub-treasures
+      evt-opchest-sub-trophies
+      evt-opchest-quests
+      evt-opchest-close
+    ]
+  }
 
-	{
-		id: il-opbag-treasure
-		items:
-		[
-		{slots: 5, it-painting-shrine-4: 1}
-		{slots: 5, it-painting-location-4: 1}
-		{slots: 5, it-painting-native-4: 1}
-		{slots: 5, it-anthropologicalStudies: 1}
-		{slots: 1, it-animalTooth: 1}
-		{slots: 1, it-elephantTusk: 1}
-		{slots: 1, it-triceratopsHorn: 1}
-		{slots: 1, it-mammothTusk: 1}
-		{slots: 1, it-dinoSkull: 1}
-		{slots: 1, it-treasure-mask: 1}
-		{slots: 1, it-treasure-slokra: 1}
-		{slots: 1, it-treasure-bowl: 1}
-		{slots: 1, it-treasure-lama: 1}
-		{slots: 1, it-treasure-skull: 1}
-		{slots: 1, it-treasure-dagger: 1}
-		{slots: 1, it-treasure-owl: 1}
-		{slots: 1, it-treasure-eagle: 1}
-		{slots: 1, it-treasure-statue: 1}
-		{slots: 1, it-treasure-amulet: 1}
-		{slots: 1, it-treasure-plate: 1}
-		{slots: 1, it-treasure-beauty: 1}
-		{slots: 1, it-treasure-eggplant: 1}
-		{slots: 1, it-treasure-vase: 1}
-		{slots: 1, it-treasure-lama: 1}
-		{slots: 1, it-treasure-necklace: 1}
-		{slots: 1, it-treasure-coin: 1}
-		{slots: 1, it-treasure-earrings: 1}
-		{slots: 1, it-treasure-head: 1}
-		{slots: 1, it-treasure-goblet: 1}
-		{slots: 1, it-jewels: 2}
-		]
-	}
-	
-	{
-		id: il-opbag-food
-		items:
-		[
-		{slots: 2, it-meat-animal-cooked-perfect: 2}
-		{slots: 2, it-meat-animal-cooked-overcooked: 2}
-		{slots: 2, it-meat-animal-cooked-burnt: 2}
-		{slots: 2, it-meat-animal-cooked-charcoal: 2}
-		{slots: 1, it-meat-raw: 2}
-		{slots: 5, it-chocolate: 2}
-		{slots: 5, it-whisky: 2}
-		{slots: 1, it-redBerries: 2}
-		{slots: 1, it-mango: 2}
-		{slots: 1, it-tinCans: 2}
-		{slots: 1, it-cocaLeaves: 2}
-		{slots: 1, it-muktuk: 2}
-		]
-	}
-
-
-	{
-		id: il-opbag-essentials
-		items:
-		[
-		{slots: 1, it-rope: 20}
-		{slots: 1, it-shovel: 5}
-		{slots: 1, it-machete: 20}
-		{slots: 1, it-torch: 5}
-		{slots: 1, it-canvas: 5}
-		{slots: 1, it-miniPuppets: 5}
-		{slots: 1, it-climbingGear: 20}
-		{slots: 3, it-firstAid: 5}
-		]
-	}
-
-	{
-		id: il-opbag-shrooms
-		items:
-		[
-		{slots: 1, it-mushroom-view: 5}
-		{slots: 1, it-mushroom-healing: 5}
-		{slots: 1, it-mushroom-status: 5}
-		{slots: 1, it-mushroom-noAngry: 5}
-		{slots: 1, it-mushroom-capacity: 5}
-		{slots: 1, it-mushroom-view: 5}
-		{slots: 1, it-mushroom-healing: 5}
-		{slots: 1, it-mushroom-status: 5}
-		{slots: 1, it-mushroom-noAngry: 5}
-		{slots: 1, it-mushroom-capacity: 5}
-		]
-	}
-
-	{
-		id: il-opbag-extras
-		items:
-		[
-		{slots: 1, it-binoculars: 1}
-		{slots: 1, it-telescope: 1}
-		{slots: 1, it-sextant: 1}
-		{slots: 1, it-crystalBall: 1}
-		{slots: 1, it-wadjetEye: 1}
-		{slots: 1, it-necronomicon: 1}
-		{slots: 1, it-obsidianMirror: 1}
-		{slots: 2, it-metalCube: 10}
-		{slots: 2, it-moonStone: 10}
-		{slots: 2, it-pumpkinLantern: 1}
-		]
-	}
-
-	{
-		id: il-opbag-guns
-		items:
-		[
-		{slots: 1, it-pistol: 1}
-		{slots: 5, it-pistol-improved: 1}
-		{slots: 1, it-shotgun: 1}
-		{slots: 5, it-shotgun-improved: 1}
-		{slots: 1, it-rifle: 1}
-		{slots: 5, it-rifle-improved: 1}
-		]
-	}
-
-	{
-		id: il-opbag-tomePages
-		items:
-		[
-		{slots: 3, it-tomePage-randomTeleport: 1}
-		{slots: 1, it-tomePage-healingSprings: 1}
-		{slots: 1, it-tomePage-waterfall: 1}
-		{slots: 1, it-tomePage-hill: 1}
-		{slots: 2, it-tomePage-waterDrain: 1}
-		{slots: 1, it-tomePage-fire: 1}
-		{slots: 1, it-tomePage-fertile: 1}
-		{slots: 1, it-tomePage-dry: 1}
-		{slots: 1, it-tomePage-abomination: 1}
-		{slots: 1, it-tomePage-lake: 1}
-		{slots: 2, it-tomePage-regen: 1}
-		{slots: 2, it-tomePage-shipReturn: 1}
-		{slots: 2, it-tomePage-vision: 1}
-		{slots: 1, it-tomePage-portal: 1}
-		{slots: 2, it-tomePage-eagle: 1}
-		{slots: 2, it-tomePage-wisdom: 1}
-		{slots: 3, it-tomePage-superMove: 1}
-		{slots: 3, it-tomePage-targetTeleport: 1}
-		{slots: 1, it-tomePage-corrupted: 1}
-		{slots: 2, it-tomePage-monsterDen: 1}
-		]
-	}
-
-	{
-		id: il-opbag-eggs
-		items:
-		[
-		{slots: 1, it-egg-raptor: 1}
-		{slots: 1, it-egg-tortoise: 1}
-		{slots: 1, it-egg-raptor: 1}
-		{slots: 1, it-egg-tortoise: 1}
-		]
-	}
-
-	{
-		id: il-opbag-music
-		items:
-		[
-		{slots: 1, it-bongos: 1}
-		{slots: 1, it-bongosTuned: 1}
-		{slots: 1, it-hornFlute: 5}
-		{slots: 1, it-bongos: 1}
-		{slots: 1, it-bongosTuned: 1}
-		{slots: 1, it-hornFlute: 5}
-		{slots: 1, it-bongos: 1}
-		{slots: 1, it-bongosTuned: 1}
-		{slots: 1, it-hornFlute: 5}
-		]
-	}
-
-	{
-		id: il-opbag-quest
-		items:
-		[
-		{slots: 1, it-pelt-hyena-black: 1}
-		{slots: 1, it-familyAmulet: 1}
-		{slots: 1, it-quest-5-decoration: 1}
-		{slots: 1, it-quest-1-letter: 1}
-		{slots: 1, it-box-schroedinger: 1}
-		{slots: 1, it-idol: 1}
-		]
-	}
-
-	{
-		id: evt-opwatch-useEvent
-		select: 
-			[
-				{slots:1, addCharacter: pl-translator}	
-				{slots:1, addCharacter: pl-mountainTrooper}
-				{slots:1, addCharacter: pl-bedouin}
-				{slots:1, addCharacter: pl-trader}
-				{slots:1, addCharacter: pl-soldier-british}
-				{slots:1, addCharacter: pl-soldier-scottish}	
-				{slots:1, addCharacter: pl-sailor}	
-				{slots:1, addCharacter: pl-cultist}	
-				{slots:1, addCharacter: pl-sterling}	
-				{slots:1, addCharacter: pl-missionary}	
-				{slots:1, addCharacter: pl-cook}	
-				{slots:1, addCharacter: pl-artist}
-				{slots:1, addCharacter: pl-tim}	
-				{slots:1, addCharacter: pl-native-starting-scout}
-				{slots:1, addCharacter: pl-native-starting-shaman}	
-				{slots:1, addCharacter: pl-native-starting-warrior}	
-				{slots:1, addCharacter: pl-native-starting-animalHandler}
-				{slots:1, addCharacter: pl-native-animalHandler-inuit}
-				{slots:1, addCharacter: pl-yeti}
-				{slots:1, addCharacter: pl-lizard-warrior}	
-				{slots:1, addCharacter: pl-lizard-shaman}	
-			]
+  # --- 1. OP Gear, Bombs & Consolidated Bags ---
+  {
+    id: evt-opchest-opgear
+    actionText: "OP Gear, Bombs & Bags"
+    loot: {
+      title: "OP Gear, Bombs & Consolidated Bags"
+      items: {
+        it-opglasses: 1
+        it-opwatch: 1
+        it-opchoc: 1
+        it-opradar: 1
+        it-opportal: 1
+        it-doombomb: 50
+        it-greenbomb: 50
+        it-dynamite: 50
+        it-opbag-supplies: 5
+        it-opbag-arsenal: 5
+        it-opbag-arcana: 5
+        it-opbag-treasures: 5
+      }
+      closeEvents: {}
     }
-	
-	{
-		id: evt-opglasses-useEvent
-		select:
-			[
-				{
-					mapScore: 10
-					standing: 100
-					blockRivals: 10
-					deactivateZones: {radius: 80, turns: 30}
-					reqLocation: {flags: "", range: ..100, locationKnown: false}
-					posTile: {range: ..100, closest: true, locationFlags: "", locationKnown: false}
-					revealTiles: {location: true, centerCam: true}
-					removeItem: false
-				}
-			]
+  }
+
+  # --- 2. Supplies, Food & Travel ---
+  {
+    id: evt-opchest-sub-supplies
+    actionText: "Supplies, Food & Travel"
+    text: "Choose a supply compartment:"
+    actions: [
+      evt-opchest-food
+      evt-opchest-travel
+      evt-opchest-back
+      evt-opchest-close
+    ]
+  }
+
+  {
+    id: evt-opchest-food
+    actionText: "Food, Drinks & Sanity Rations"
+    loot: {
+      title: "Food & Sanity Rations"
+      items: {
+        it-chocolate: 20
+        it-whisky: 20
+        it-tinCans: 20
+        it-cocaLeaves: 20
+        it-mango: 20
+        it-redBerries: 20
+        it-muktuk: 20
+        it-meat-raw: 20
+        it-meat-animal-cooked-perfect: 20
+        it-meat-animal-cooked-overcooked: 10
+        it-meat-animal-cooked-burnt: 10
+        it-meat-animal-cooked-charcoal: 10
+      }
+      closeEvents: {}
     }
+  }
+
+  {
+    id: evt-opchest-travel
+    actionText: "Travel, Camp, Medical & Trading Utility"
+    loot: {
+      title: "Travel, Camp & Utility"
+      items: {
+        it-rope: 20
+        it-machete: 20
+        it-climbingGear: 20
+        it-snowshoe: 20
+        it-torch: 20
+        it-shovel: 10
+        it-firstAid: 20
+        it-water: 20
+        it-camp: 5
+        it-costonFlare: 20
+        it-weatherBalloon: 20
+        it-canvas: 20
+        it-marbles: 20
+        it-nativeTrinket: 10
+        it-abacus: 1
+        it-polarStation-ticket: 20
+      }
+      closeEvents: {}
+    }
+  }
+
+  # --- 3. Weapons, Optics & Instruments ---
+  {
+    id: evt-opchest-sub-arsenal
+    actionText: "Weapons, Optics & Instruments"
+    text: "Choose an arsenal compartment:"
+    actions: [
+      evt-opchest-weapons
+      evt-opchest-optics
+      evt-opchest-back
+      evt-opchest-close
+    ]
+  }
+
+  {
+    id: evt-opchest-weapons
+    actionText: "Firearms, Melee Weapons & Ammo"
+    loot: {
+      title: "Weapons & Ammunition"
+      items: {
+        it-pistol: 1
+        it-pistol-improved: 1
+        it-shotgun: 1
+        it-shotgun-improved: 1
+        it-rifle: 1
+        it-rifle-improved: 1
+        it-teslaGun: 1
+        it-lokiGun: 1
+        it-spear: 5
+        it-whip: 1
+        it-ammo: 50
+        it-markedAmmo: 20
+        it-dynamite: 20
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-optics
+    actionText: "Optics, Instruments & Zone Control"
+    loot: {
+      title: "Optics, Instruments & Zone Gear"
+      items: {
+        it-binoculars: 1
+        it-telescope: 1
+        it-sextant: 1
+        it-bongos: 1
+        it-bongosTuned: 1
+        it-hornFlute: 10
+        it-fireworks: 20
+        it-totemStick: 10
+        it-pumpkinLantern: 1
+      }
+      closeEvents: {}
+    }
+  }
+
+  # --- 4. Magic, Mushrooms & Tome Pages ---
+  {
+    id: evt-opchest-sub-arcana
+    actionText: "Magic, Mushrooms & Tome Pages"
+    text: "Choose an arcane compartment:"
+    actions: [
+      evt-opchest-mushrooms
+      evt-opchest-magic
+      evt-opchest-tomes-utility
+      evt-opchest-tomes-terraform
+      evt-opchest-back
+      evt-opchest-close
+    ]
+  }
+
+  {
+    id: evt-opchest-mushrooms
+    actionText: "Mushrooms & Pendulums"
+    loot: {
+      title: "Mushrooms & Pendulums"
+      items: {
+        it-mushroom-view: 20
+        it-mushroom-healing: 20
+        it-mushroom-status: 20
+        it-mushroom-noAngry: 20
+        it-mushroom-capacity: 20
+        it-pendulum-shrine: 1
+        it-pendulum-treasure: 1
+        it-pendulum-blessing: 1
+        it-pendulum-yendor: 1
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-magic
+    actionText: "Arcane Relics & Occult Artifacts"
+    loot: {
+      title: "Arcane Relics"
+      items: {
+        it-necronomicon: 1
+        it-obsidianMirror: 1
+        it-crystalBall: 1
+        it-wadjetEye: 1
+        it-bloodCrown: 1
+        it-voodooDoll: 3
+        it-miniPuppets: 10
+        it-metalCube: 20
+        it-moonStone: 20
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-tomes-utility
+    actionText: "Tome Pages — Travel, Sight & Healing"
+    loot: {
+      title: "Tome Pages (Utility)"
+      items: {
+        it-tomePage-shipReturn: 10
+        it-tomePage-targetTeleport: 10
+        it-tomePage-randomTeleport: 10
+        it-tomePage-superMove: 10
+        it-tomePage-vision: 10
+        it-tomePage-eagle: 10
+        it-tomePage-wisdom: 10
+        it-tomePage-regen: 10
+        it-tomePage-portal: 10
+        it-tomePage-healingSprings: 10
+        it-tomePage-waterfall: 10
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-tomes-terraform
+    actionText: "Tome Pages — Terraforming & Summoning"
+    loot: {
+      title: "Tome Pages (Terraforming)"
+      items: {
+        it-tomePage-hill: 10
+        it-tomePage-mountain: 10
+        it-tomePage-chasm: 10
+        it-tomePage-waterDrain: 10
+        it-tomePage-lake: 10
+        it-tomePage-fire: 10
+        it-tomePage-dry: 10
+        it-tomePage-fertile: 10
+        it-tomePage-corrupted: 10
+        it-tomePage-abomination: 10
+        it-tomePage-monsterDen: 10
+      }
+      closeEvents: {}
+    }
+  }
+
+  # --- 5. Treasures, Paintings & Collections ---
+  {
+    id: evt-opchest-sub-treasures
+    actionText: "Treasures, Paintings & Collections"
+    text: "Choose a vault compartment:"
+    actions: [
+      evt-opchest-treasures-high
+      evt-opchest-treasures-med
+      evt-opchest-paintings
+      evt-opchest-butterflies
+      evt-opchest-back
+      evt-opchest-close
+    ]
+  }
+
+  {
+    id: evt-opchest-treasures-high
+    actionText: "High-Value Golden Treasures & Mummy"
+    loot: {
+      title: "High-Value Treasures"
+      items: {
+        it-treasure-slokra: 1
+        it-treasure-beauty: 1
+        it-treasure-mask: 1
+        it-treasure-bowl: 1
+        it-treasure-skull: 1
+        it-treasure-dagger: 1
+        it-treasure-owl: 1
+        it-treasure-eagle: 1
+        it-treasure-statue: 1
+        it-treasure-plate: 1
+        it-treasure-amulet: 1
+        it-mummy: 1
+        it-jewels: 10
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-treasures-med
+    actionText: "Medium-Value Treasures & Anthropological Studies"
+    loot: {
+      title: "Treasures & Studies"
+      items: {
+        it-treasure-vase: 1
+        it-treasure-head: 1
+        it-treasure-earrings: 1
+        it-treasure-coin: 1
+        it-treasure-lama: 1
+        it-treasure-goblet: 1
+        it-treasure-necklace: 1
+        it-treasure-eggplant: 1
+        it-anthropologicalStudies: 5
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-paintings
+    actionText: "Paintings (Tiers 1–4)"
+    loot: {
+      title: "Fine Art & Paintings"
+      items: {
+        it-painting-shrine-1: 1
+        it-painting-shrine-2: 1
+        it-painting-shrine-3: 1
+        it-painting-shrine-4: 1
+        it-painting-location-1: 1
+        it-painting-location-2: 1
+        it-painting-location-3: 1
+        it-painting-location-4: 1
+        it-painting-native-1: 1
+        it-painting-native-2: 1
+        it-painting-native-3: 1
+        it-painting-native-4: 1
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-butterflies
+    actionText: "Collect Rare Butterflies (+5)"
+    addButterfly: { count: 5 }
+    text: "Five dazzling rare butterflies flutter straight into your specimen collection!"
+    actions: [
+      evt-opchest-back
+      evt-opchest-close
+    ]
+  }
+
+  # --- 6. Animal Trophies & Pelts ---
+  {
+    id: evt-opchest-sub-trophies
+    actionText: "Animal Trophies & Pelts"
+    text: "Choose a trophy compartment:"
+    actions: [
+      evt-opchest-pelts
+      evt-opchest-beastparts
+      evt-opchest-back
+      evt-opchest-close
+    ]
+  }
+
+  {
+    id: evt-opchest-pelts
+    actionText: "Pelts & Skins"
+    loot: {
+      title: "Animal Pelts & Skins"
+      items: {
+        it-pelt-arctic-wolf: 5
+        it-pelt-crocodile: 5
+        it-pelt-hyena: 5
+        it-pelt-hyena-black: 5
+        it-pelt-panther: 5
+        it-pelt-polarBear: 5
+        it-pelt-sabertooth: 5
+        it-pelt-sabertooth-white: 5
+        it-pelt-tiger: 5
+        it-pelt-tiger-white: 5
+      }
+      closeEvents: {}
+    }
+  }
+
+  {
+    id: evt-opchest-beastparts
+    actionText: "Teeth, Tusks, Skulls & Beast Parts"
+    loot: {
+      title: "Beast Trophies"
+      items: {
+        it-animalTooth: 5
+        it-sabertooth: 5
+        it-walrustooth: 5
+        it-elephantTusk: 3
+        it-mammothTusk: 3
+        it-triceratopsHorn: 3
+        it-dinoSkull: 1
+        it-giantBirdFeather: 5
+        it-giantCrabPincer: 5
+        it-giantScorpionSting: 5
+        it-gorillaPaw: 5
+        it-raptorScale: 5
+        it-spiderLeg: 5
+        it-yetiPaw: 5
+      }
+      closeEvents: {}
+    }
+  }
+
+  # --- 7. Quest Items, Maps & Hatchlings ---
+  {
+    id: evt-opchest-quests
+    actionText: "Quest Items, Maps & Eggs"
+    loot: {
+      title: "Quest Items, Maps & Hatchlings"
+      items: {
+        it-familyAmulet: 1
+        it-quest-1-letter: 1
+        it-quest-5-decoration: 1
+        it-box-schroedinger: 1
+        it-idol: 1
+        it-claimFlag: 5
+        it-map-treasure: 3
+        it-map-schroedinger: 1
+        it-pelt-hyena-black: 1
+        it-egg-raptor: 1
+        it-baby-raptor: 1
+        it-egg-tortoise: 1
+        it-baby-tortoise: 1
+      }
+      closeEvents: {}
+    }
+  }
+
+  # ============================================================================
+  # CONSOLIDATED OP BAG ITEM LISTS (4 lists covering 100% of vanilla items)
+  # ============================================================================
+  {
+    id: il-opbag-supplies
+    items: [
+      # Food & Sanity
+      { slots: 3, it-chocolate: 5 }
+      { slots: 3, it-whisky: 5 }
+      { slots: 2, it-meat-animal-cooked-perfect: 4 }
+      { slots: 1, it-meat-animal-cooked-overcooked: 2 }
+      { slots: 1, it-meat-animal-cooked-burnt: 2 }
+      { slots: 1, it-meat-animal-cooked-charcoal: 2 }
+      { slots: 1, it-meat-raw: 4 }
+      { slots: 2, it-tinCans: 5 }
+      { slots: 2, it-cocaLeaves: 5 }
+      { slots: 2, it-mango: 4 }
+      { slots: 2, it-redBerries: 4 }
+      { slots: 2, it-muktuk: 4 }
+      # Travel, Camp & Utility
+      { slots: 3, it-rope: 15 }
+      { slots: 3, it-machete: 15 }
+      { slots: 3, it-climbingGear: 15 }
+      { slots: 2, it-snowshoe: 15 }
+      { slots: 2, it-torch: 10 }
+      { slots: 2, it-shovel: 5 }
+      { slots: 3, it-firstAid: 5 }
+      { slots: 2, it-water: 10 }
+      { slots: 1, it-camp: 2 }
+      { slots: 2, it-costonFlare: 5 }
+      { slots: 2, it-weatherBalloon: 5 }
+      { slots: 2, it-canvas: 5 }
+      { slots: 2, it-marbles: 10 }
+      { slots: 2, it-nativeTrinket: 3 }
+      { slots: 1, it-abacus: 1 }
+      { slots: 2, it-polarStation-ticket: 10 }
+    ]
+  }
+
+  {
+    id: il-opbag-arsenal
+    items: [
+      # Firearms & Melee
+      { slots: 1, it-pistol: 1 }
+      { slots: 3, it-pistol-improved: 1 }
+      { slots: 1, it-shotgun: 1 }
+      { slots: 3, it-shotgun-improved: 1 }
+      { slots: 1, it-rifle: 1 }
+      { slots: 3, it-rifle-improved: 1 }
+      { slots: 3, it-teslaGun: 1 }
+      { slots: 3, it-lokiGun: 1 }
+      { slots: 2, it-spear: 3 }
+      { slots: 2, it-whip: 1 }
+      { slots: 3, it-ammo: 20 }
+      { slots: 3, it-markedAmmo: 10 }
+      # Explosives
+      { slots: 2, it-dynamite: 10 }
+      { slots: 3, it-doombomb: 15 }
+      { slots: 3, it-greenbomb: 15 }
+      # Optics, Instruments & Zone Control
+      { slots: 2, it-binoculars: 1 }
+      { slots: 2, it-telescope: 1 }
+      { slots: 2, it-sextant: 1 }
+      { slots: 1, it-bongos: 1 }
+      { slots: 2, it-bongosTuned: 1 }
+      { slots: 2, it-hornFlute: 5 }
+      { slots: 2, it-fireworks: 10 }
+      { slots: 2, it-totemStick: 5 }
+      { slots: 1, it-pumpkinLantern: 1 }
+    ]
+  }
+
+  {
+    id: il-opbag-arcana
+    items: [
+      # Mushrooms
+      { slots: 2, it-mushroom-view: 5 }
+      { slots: 2, it-mushroom-healing: 5 }
+      { slots: 2, it-mushroom-status: 5 }
+      { slots: 2, it-mushroom-noAngry: 5 }
+      { slots: 2, it-mushroom-capacity: 5 }
+      # Magic Relics & Pendulums
+      { slots: 2, it-necronomicon: 1 }
+      { slots: 2, it-obsidianMirror: 1 }
+      { slots: 2, it-crystalBall: 1 }
+      { slots: 2, it-wadjetEye: 1 }
+      { slots: 2, it-bloodCrown: 1 }
+      { slots: 2, it-voodooDoll: 2 }
+      { slots: 2, it-miniPuppets: 5 }
+      { slots: 2, it-metalCube: 10 }
+      { slots: 2, it-moonStone: 10 }
+      { slots: 1, it-pendulum-shrine: 1 }
+      { slots: 1, it-pendulum-treasure: 1 }
+      { slots: 1, it-pendulum-blessing: 1 }
+      { slots: 2, it-pendulum-yendor: 1 }
+      # All 22 Tome Pages
+      { slots: 2, it-tomePage-shipReturn: 3 }
+      { slots: 2, it-tomePage-targetTeleport: 3 }
+      { slots: 2, it-tomePage-randomTeleport: 3 }
+      { slots: 2, it-tomePage-superMove: 3 }
+      { slots: 2, it-tomePage-vision: 3 }
+      { slots: 2, it-tomePage-eagle: 3 }
+      { slots: 2, it-tomePage-wisdom: 3 }
+      { slots: 2, it-tomePage-regen: 3 }
+      { slots: 1, it-tomePage-portal: 2 }
+      { slots: 1, it-tomePage-healingSprings: 2 }
+      { slots: 1, it-tomePage-waterfall: 2 }
+      { slots: 1, it-tomePage-hill: 2 }
+      { slots: 1, it-tomePage-mountain: 2 }
+      { slots: 1, it-tomePage-chasm: 2 }
+      { slots: 2, it-tomePage-waterDrain: 3 }
+      { slots: 1, it-tomePage-lake: 2 }
+      { slots: 1, it-tomePage-fire: 2 }
+      { slots: 1, it-tomePage-dry: 2 }
+      { slots: 1, it-tomePage-fertile: 2 }
+      { slots: 1, it-tomePage-corrupted: 2 }
+      { slots: 1, it-tomePage-abomination: 2 }
+      { slots: 1, it-tomePage-monsterDen: 2 }
+    ]
+  }
+
+  {
+    id: il-opbag-treasures
+    items: [
+      # Golden Treasures & Fame
+      { slots: 2, it-treasure-slokra: 1 }
+      { slots: 2, it-treasure-beauty: 1 }
+      { slots: 2, it-treasure-mask: 1 }
+      { slots: 2, it-treasure-bowl: 1 }
+      { slots: 2, it-treasure-skull: 1 }
+      { slots: 2, it-treasure-dagger: 1 }
+      { slots: 2, it-treasure-owl: 1 }
+      { slots: 2, it-treasure-eagle: 1 }
+      { slots: 2, it-treasure-statue: 1 }
+      { slots: 2, it-treasure-plate: 1 }
+      { slots: 2, it-treasure-amulet: 1 }
+      { slots: 2, it-mummy: 1 }
+      { slots: 2, it-jewels: 5 }
+      { slots: 1, it-treasure-vase: 1 }
+      { slots: 1, it-treasure-head: 1 }
+      { slots: 1, it-treasure-earrings: 1 }
+      { slots: 1, it-treasure-coin: 1 }
+      { slots: 1, it-treasure-lama: 1 }
+      { slots: 1, it-treasure-goblet: 1 }
+      { slots: 1, it-treasure-necklace: 1 }
+      { slots: 1, it-treasure-eggplant: 1 }
+      { slots: 3, it-anthropologicalStudies: 2 }
+      # Paintings (Tiers 1–4)
+      { slots: 1, it-painting-shrine-1: 1 }
+      { slots: 1, it-painting-shrine-2: 1 }
+      { slots: 1, it-painting-shrine-3: 1 }
+      { slots: 3, it-painting-shrine-4: 1 }
+      { slots: 1, it-painting-location-1: 1 }
+      { slots: 1, it-painting-location-2: 1 }
+      { slots: 1, it-painting-location-3: 1 }
+      { slots: 3, it-painting-location-4: 1 }
+      { slots: 1, it-painting-native-1: 1 }
+      { slots: 1, it-painting-native-2: 1 }
+      { slots: 1, it-painting-native-3: 1 }
+      { slots: 3, it-painting-native-4: 1 }
+      # Pelts & Beast Trophies
+      { slots: 1, it-pelt-arctic-wolf: 2 }
+      { slots: 1, it-pelt-crocodile: 2 }
+      { slots: 1, it-pelt-hyena: 2 }
+      { slots: 1, it-pelt-hyena-black: 1 }
+      { slots: 1, it-pelt-panther: 2 }
+      { slots: 1, it-pelt-polarBear: 2 }
+      { slots: 1, it-pelt-sabertooth: 2 }
+      { slots: 1, it-pelt-sabertooth-white: 2 }
+      { slots: 1, it-pelt-tiger: 2 }
+      { slots: 1, it-pelt-tiger-white: 2 }
+      { slots: 1, it-animalTooth: 3 }
+      { slots: 1, it-sabertooth: 2 }
+      { slots: 1, it-walrustooth: 2 }
+      { slots: 1, it-elephantTusk: 2 }
+      { slots: 1, it-mammothTusk: 2 }
+      { slots: 1, it-triceratopsHorn: 2 }
+      { slots: 1, it-dinoSkull: 1 }
+      { slots: 1, it-giantBirdFeather: 2 }
+      { slots: 1, it-giantCrabPincer: 2 }
+      { slots: 1, it-giantScorpionSting: 2 }
+      { slots: 1, it-gorillaPaw: 2 }
+      { slots: 1, it-raptorScale: 2 }
+      { slots: 1, it-spiderLeg: 2 }
+      { slots: 1, it-yetiPaw: 2 }
+      # Quest Items, Maps & Hatchlings
+      { slots: 1, it-familyAmulet: 1 }
+      { slots: 1, it-quest-1-letter: 1 }
+      { slots: 1, it-quest-5-decoration: 1 }
+      { slots: 1, it-box-schroedinger: 1 }
+      { slots: 1, it-idol: 1 }
+      { slots: 1, it-claimFlag: 2 }
+      { slots: 1, it-map-treasure: 1 }
+      { slots: 1, it-map-schroedinger: 1 }
+      { slots: 1, it-egg-raptor: 1 }
+      { slots: 1, it-baby-raptor: 1 }
+      { slots: 1, it-egg-tortoise: 1 }
+      { slots: 1, it-baby-tortoise: 1 }
+    ]
+  }
+
+  # ============================================================================
+  # OP WATCH — SUMMON COMPANIONS, MOUNTS & COMBAT BEASTS
+  # ============================================================================
+  {
+    id: evt-opwatch-useEvent
+    text: "Your OP Smart Watch hums with summoning energy. Who shall join your expedition?"
+    partyEvents: { ref: evt-setImage-nightCamp }
+    actions: [
+      evt-opwatch-summon-companion
+      evt-opwatch-summon-mount
+      evt-opwatch-summon-beast
+      evt-opchest-close
+    ]
+  }
+
+  {
+    id: evt-opwatch-summon-companion
+    actionText: "Summon Human, Lizard or Yeti Companion"
+    select: [
+      { slots: 1, addCharacter: pl-translator }
+      { slots: 1, addCharacter: pl-mountainTrooper }
+      { slots: 1, addCharacter: pl-bedouin }
+      { slots: 1, addCharacter: pl-trader }
+      { slots: 1, addCharacter: pl-soldier-british }
+      { slots: 1, addCharacter: pl-soldier-scottish }
+      { slots: 1, addCharacter: pl-sailor }
+      { slots: 1, addCharacter: pl-cultist }
+      { slots: 1, addCharacter: pl-sterling }
+      { slots: 1, addCharacter: pl-missionary }
+      { slots: 1, addCharacter: pl-cook }
+      { slots: 1, addCharacter: pl-artist }
+      { slots: 1, addCharacter: pl-tim }
+      { slots: 1, addCharacter: pl-native-starting-scout }
+      { slots: 1, addCharacter: pl-native-starting-shaman }
+      { slots: 1, addCharacter: pl-native-starting-warrior }
+      { slots: 1, addCharacter: pl-native-starting-animalHandler }
+      { slots: 1, addCharacter: pl-native-animalHandler-inuit }
+      { slots: 1, addCharacter: pl-yeti }
+      { slots: 1, addCharacter: pl-lizard-warrior }
+      { slots: 1, addCharacter: pl-lizard-shaman }
+      { slots: 1, addCharacter: pl-abomination }
+    ]
+  }
+
+  {
+    id: evt-opwatch-summon-mount
+    actionText: "Summon Pack Animal or Dinosaur Mount"
+    select: [
+      { slots: 1, addCharacter: anm-donkey }
+      { slots: 1, addCharacter: anm-waterBuffalo }
+      { slots: 1, addCharacter: anm-camel }
+      { slots: 1, addCharacter: anm-tortoise }
+      { slots: 2, addCharacter: anm-elephant }
+      { slots: 2, addCharacter: anm-raptor }
+      { slots: 2, addCharacter: anm-parasaurolophus }
+      { slots: 2, addCharacter: anm-chasmosaurus }
+    ]
+  }
+
+  {
+    id: evt-opwatch-summon-beast
+    actionText: "Summon Combat Beast or Hound"
+    select: [
+      { slots: 1, addCharacter: anm-dog-hunting }
+      { slots: 1, addCharacter: anm-dog-husky }
+      { slots: 1, addCharacter: anm-dog-pug }
+      { slots: 1, addCharacter: anm-hyena }
+      { slots: 1, addCharacter: anm-wolf-arctic }
+      { slots: 2, addCharacter: anm-gorilla }
+      { slots: 2, addCharacter: anm-tiger }
+      { slots: 2, addCharacter: anm-tiger-white }
+      { slots: 2, addCharacter: anm-tiger-battle }
+      { slots: 2, addCharacter: anm-polarBear }
+      { slots: 2, addCharacter: anm-sabertooth-white }
+    ]
+  }
+
+  # ============================================================================
+  # OP GLASSES — SCORE, STANDING, FUNDS, PACIFY ZONES & REVEAL LOCATIONS
+  # ============================================================================
+  {
+    id: evt-opglasses-useEvent
+    mapScore: 10
+    standing: 100
+    funds: 100
+    blockRivals: 10
+    deactivateZones: { radius: 80, turns: 30 }
+    removeItem: false
+    partyEvents: [
+      {
+        optional: true
+        reqLocation: { flags: "", range: ..100, locationKnown: false }
+        posTile: { range: ..100, closest: true, locationFlags: "", locationKnown: false }
+        revealTiles: { location: true, centerCam: true }
+      }
+    ]
+  }
+
+  # ============================================================================
+  # OP BOMBS — SHARED BASE EVENT + DOOM/GREEN TILE REPLACEMENT
+  # ============================================================================
+  {
+    id: evt-opbomb-base
+    isAbstract: true
+    posPunch: {
+      radius: { base: 0, bonus: dynamiteBonus }
+      maxRange: 50
+    }
+    playSound: sfx_explosion_1
+    partyEvents: [
+      {
+        optional: true
+        reqTileFlags: +mountain
+        incAchievement: ach-explode-mountains
+      }
+      {
+        optional: true
+        reqTiles: [tl-volcano-active]
+        incAchievement: ach-volcano-explosion
+      }
+    ]
+    replaceLocations: [
+      { oldFlags: -mountain -settlement, range: { base: 0, bonus: dynamiteBonus } }
+      { oldFlags: +mountain +secret, new: loc-blessingTemple-secret, range: { base: 0, bonus: dynamiteBonus } }
+      { oldFlags: +mountain -secret, range: { base: 0, bonus: dynamiteBonus } }
+    ]
+    particle: [
+      pt-explosion-rock
+      pt-explosion-ring
+      pt-explosion-core-1
+      pt-explosion-core-2
+      pt-explosion-core-3
+      pt-explosion-core-4
+      pt-explosion-spark
+    ]
+    camShake: { power: 15, length: 0.3 }
+    chat: cl-item-dynamite
+    removeItem: true
+    select: { reqDifficulty: 1.. }
+  }
+
+  {
+    id: evt-doombomb-use
+    extends: evt-opbomb-base
+    replaceTiles: {
+      range: { base: 0, bonus: dynamiteBonus }
+      old: [
+        tl-mountain
+        tl-corrupted-mountain
+        tl-volcano-active
+        tl-volcano-inactive
+        tl-grass
+        tl-grass-bushes
+        tl-grass-stoneForest
+        tl-dry
+        tl-dry-jungle-thick
+        tl-dry-jungle-light
+        tl-dry-stoneForest
+        tl-jungle-thick
+        tl-jungle-light
+        tl-hill
+        tl-desert
+        tl-cactusForest
+        tl-swamp
+        tl-scorchedEarth
+        tl-desert-stoneForest
+        tl-giantMushrooms
+        tl-glacier-land
+        tl-crystalForest
+        tl-frozenPlains
+        tl-snowForest
+        tl-deepSnow
+        tl-packIce
+        tl-plateau
+        tl-void
+        tl-pit-desert
+        tl-pit-dry
+        tl-pit-grass
+        tl-river-shallow
+        tl-river
+        tl-corrupted-plains
+        tl-corrupted-river
+        tl-sulfur-swamp
+        tl-sulfur-shallow
+        tl-sulfur
+      ]
+      new: tl-scorchedEarth
+    }
+  }
+
+  {
+    id: evt-greenbomb-use
+    extends: evt-opbomb-base
+    replaceTiles: {
+      range: { base: 0, bonus: dynamiteBonus }
+      old: [
+        tl-mountain
+        tl-corrupted-mountain
+        tl-volcano-active
+        tl-volcano-inactive
+        tl-grass
+        tl-grass-bushes
+        tl-grass-stoneForest
+        tl-dry
+        tl-dry-jungle-thick
+        tl-dry-jungle-light
+        tl-dry-stoneForest
+        tl-jungle-thick
+        tl-jungle-light
+        tl-hill
+        tl-desert
+        tl-cactusForest
+        tl-swamp
+        tl-scorchedEarth
+        tl-desert-stoneForest
+        tl-giantMushrooms
+        tl-glacier-land
+        tl-crystalForest
+        tl-frozenPlains
+        tl-snowForest
+        tl-deepSnow
+        tl-packIce
+        tl-plateau
+        tl-void
+        tl-pit-desert
+        tl-pit-dry
+        tl-pit-grass
+        tl-river-shallow
+        tl-river
+        tl-corrupted-plains
+        tl-corrupted-river
+        tl-sulfur-swamp
+        tl-sulfur-shallow
+        tl-sulfur
+      ]
+      new: tl-grass
+    }
+  }
 ]

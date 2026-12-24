@@ -1,155 +1,372 @@
 [
-	{
-		id: sp-OP-1
-		extends: sp-base
-		debugCategory: Modding
-		alwaysUnlocked: true
-		name: OP Character
-		title: txt-sp-inventor-title
-		description: There is no fate but what we make for ourselves
-		health: 20
-		items:
-			{
-				it-opchest-essential:1
-			}
-		levels:
-			[
-				{
-				statuses: st-polymath st-cookSanity-4 st-healer st-climber st-explosionExpert st-combatChance-4 st-opguy-opstatus
-				dice: dc-support-2 dc-support-2 dc-defend-2 dc-defend-2 dc-attack-2 dc-attack-2 dc-lizard-2 dc-lizard-2
-				}
-			]
-		flags: +special +humanoid +scientist
-		variations:
-			[
-				{
-				gender: male
-				sprite: OPGuy_sprite_1
-				portrait: OPGuy_face_1
-				miniSprite: miniSprite_1
-				}
-			]
-	}
+  # ============================================================================
+  # ABSTRACT BASE TEMPLATES
+  # ============================================================================
+  {
+    id: sp-op-base
+    extends: sp-base
+    isAbstract: true
+    debugCategory: Modding
+    alwaysUnlocked: true
+    health: 20
+    capacity: 6
+    flags: +special +humanoid +scientist
+  }
 
-	{
-		id: sp-OP-2
-		extends: sp-base
-		debugCategory: Modding
-		alwaysUnlocked: true
-		name: OP Master Blaster
-		title: txt-sp-inventor-title
-		description: There is no fate but what we make for ourselves
-		health: 20
-		items:
-			{
-				it-opchest-bombs:1
-				it-opbag-food:10
-			}
-		levels:
-			[
-				{
-				statuses: st-polymath st-cookSanity-4 st-healer st-climber st-explosionExpert st-combatChance-4 st-opguy-blastermaster
-				dice: dc-support-2 dc-support-2 dc-defend-2 dc-defend-2 dc-attack-2 dc-attack-2 dc-lizard-2 dc-lizard-2
-				}
-			]
-		flags: +special +humanoid +scientist
-		variations:
-			[
-				{
-				gender: male
-				sprite: OPGuy_sprite_1
-				portrait: OPGuy_face_1
-				miniSprite: miniSprite_1
-				}
-			]
-	}
-
-	{
-		id: sp-OP-3
-		extends: sp-base
-		debugCategory: Modding
-		alwaysUnlocked: true
-		name: OP Dude
-		title: txt-sp-inventor-title
-		description: There is no fate but what we make for ourselves
-		health: 20
-		items:
-			{
-				it-opchest-gear:1
-			}
-		levels:
-			[
-				{
-				statuses: st-polymath st-cookSanity-4 st-healer st-climber st-explosionExpert st-combatChance-4 st-opguy-dude
-				dice: dc-support-2 dc-support-2 dc-defend-2 dc-defend-2 dc-attack-2 dc-attack-2 dc-lizard-2 dc-lizard-2
-				}
-			]
-		flags: +special +humanoid +scientist
-		variations:
-			[
-				{gender: male, sprite: res_npc_lizard_1.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_2.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_3.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_4.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_5.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_6.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_7.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_8.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_9.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_10.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_11.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_12.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_13.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-				{gender: male, sprite: res_npc_lizard_14.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1}
-			]
-	}
-
-	{
-		id: st-opguy-opstatus
-		title: "OP Guy Status"
-		description: "OverPowered"
-		sprite: res_status_pureMind.png
-		debugCategory: Unit Perk
-		bonus: {maxSanity: +150, combatRoll: 10}
-		isPerk: true
-		dayEvents:
-				{
-			reqAge: 10..
-			resetStatusAge: true
-			items:{it-opchest-essential: 1}
-				}
+  {
+    id: st-op-base
+    isAbstract: true
+    debugCategory: Unit Perk
+    sprite: res_status_pureMind.png
+    isPerk: true
+    # Restores a Master OP Chest only if you don't already have one (prevents chest spam).
+    dayEvents: {
+      reqAge: 10..
+      reqItems: { it-opchest: 0 }
+      resetStatusAge: true
+      items: { it-opchest: 1 }
     }
+  }
 
-	{
-		id: st-opguy-blastermaster
-		title: "OP Blaster Master Status"
-		description: "OverPowered"
-		sprite: res_status_pureMind.png
-		debugCategory: Unit Perk
-		bonus: {viewDist: 2.0}
-		isPerk: true
-		dayEvents:
-				{
-			reqAge: 10..
-			resetStatusAge: true
-			items:{it-opchest-bombs: 1}
-				}
+  # ============================================================================
+  # 8 PLAYABLE OP EXPLORERS
+  # ============================================================================
+
+  # 1. OP Character — Polished Original All-Rounder
+  {
+    id: sp-OP-1
+    extends: sp-op-base
+    name: "OP Character"
+    title: "Overpowered Legend"
+    description: "There is no fate but what we make for ourselves. Equipped with the Master OP Chest and unstoppable all-round combat & survival mastery."
+    characters: pl-lizard-warrior anm-raptor
+    items: {
+      it-opchest: 1
+      it-opchoc: 1
+      it-opbag-supplies: 2
     }
+    levels: [
+      {
+        statuses: st-polymath st-cookSanity-4 st-healer st-climber st-explosionExpert st-combatChance-4 st-op-allrounder
+        dice: dc-support-2 dc-support-2 dc-defend-2 dc-defend-2 dc-attack-2 dc-attack-2 dc-lizard-2 dc-lizard-2
+      }
+    ]
+    variations: [
+      {
+        gender: male
+        sprite: OPGuy_sprite_1
+        portrait: OPGuy_face_1
+        miniSprite: miniSprite_1
+      }
+    ]
+  }
 
-	{
-		id: st-opguy-dude
-		title: "OverPowered"
-		description: "OverPowered"
-		sprite: res_status_pureMind.png
-		debugCategory: Unit Perk
-		bonus: {viewDist: 1.0, maxSanity: +150, combatRoll: 10}
-		isPerk: true
-		dayEvents:
-				{
-			reqAge: 10..
-			resetStatusAge: true
-			items:{it-opchest-gear: 1}
-				}
+  # 2. OP Master Blaster — Polished Original Demolitionist
+  {
+    id: sp-OP-2
+    extends: sp-op-base
+    name: "OP Master Blaster"
+    title: "Demolition Maniac"
+    description: "Why walk around a mountain when you can turn an entire continent into a lush meadow—or a smoking crater?"
+    characters: pl-mountainTrooper pl-soldier-scottish
+    items: {
+      it-opchest: 1
+      it-greenbomb: 50
+      it-doombomb: 50
+      it-opbag-supplies: 2
     }
+    levels: [
+      {
+        statuses: st-polymath st-cookSanity-4 st-healer st-climber st-explosionExpert st-combatChance-4 st-op-blaster
+        dice: dc-attack-2 dc-attack-2 dc-attack-2 dc-dynamite dc-dynamite dc-defend-2 dc-defend-2 dc-support-2
+      }
+    ]
+    variations: [
+      {
+        gender: male
+        sprite: ee_sprite_blitzkriegsler.png
+        portrait: ee_face_blitzkriegsler.png
+        miniSprite: ee_sprite_blitzkriegsler_mini.png
+      }
+    ]
+  }
 
+  # 3. OP Dude — Polished Original Gadget-Loaded Lizard Wanderer
+  {
+    id: sp-OP-3
+    extends: sp-op-base
+    name: "OP Dude"
+    title: "Gadget Guru"
+    description: "Just a very chill, outrageously over-equipped lizard who packed every single OP artifact in the multiverse."
+    characters: pl-lizard-shaman anm-tortoise
+    items: {
+      it-opchest: 1
+      it-opglasses: 1
+      it-opwatch: 1
+      it-opchoc: 1
+      it-opradar: 1
+      it-opportal: 1
+    }
+    levels: [
+      {
+        statuses: st-polymath st-cookSanity-4 st-healer st-polyglot st-impetus st-combatChance-4 st-op-dude
+        dice: dc-lizard-2 dc-lizard-2 dc-support-2 dc-support-2 dc-defend-2 dc-defend-2 dc-attack-2 dc-attack-2
+      }
+    ]
+    variations: [
+      { gender: male, sprite: res_npc_lizard_1.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_2.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_3.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_4.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_5.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_6.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_7.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_8.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_9.png,  portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_10.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_11.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_12.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_13.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+      { gender: male, sprite: res_npc_lizard_14.png, portrait: OPGuy_face_1, miniSprite: miniSprite_1 }
+    ]
+  }
+
+  # 4. OP Beastmaster — Apex Animal Tamer & Dino Rider
+  {
+    id: sp-OP-4
+    extends: sp-op-base
+    name: "OP Beastmaster"
+    title: "Apex Beastmaster"
+    description: "Friend to raptors, elephants, and sabertooth tigers alike. Leads an unstoppable menagerie with massive pack capacity."
+    health: 25
+    characters: anm-elephant anm-raptor anm-sabertooth-white
+    items: {
+      it-opchest: 1
+      it-opwatch: 1
+      it-whip: 1
+      it-bongosTuned: 1
+      it-egg-raptor: 1
+      it-egg-tortoise: 1
+    }
+    levels: [
+      {
+        statuses: st-polymath st-animalWhisperer st-handlerCapacity-4 st-healer st-jungleExplorer st-op-beastmaster
+        dice: dc-beast-sabertooth dc-beast-tiger-battle dc-raptor-1 dc-attack-2 dc-attack-2 dc-defend-2 dc-defend-2 dc-support-2
+      }
+    ]
+    variations: [
+      {
+        gender: male
+        sprite: ee_sprite_talbot.png
+        portrait: ee_face_talbot.png
+        miniSprite: ee_sprite_talbot_mini.png
+      }
+    ]
+  }
+
+  # 5. OP Arcanist — Master of Forbidden Tomes & Dimensional Portals
+  {
+    id: sp-OP-5
+    extends: sp-op-base
+    name: "OP Arcanist"
+    title: "Eldritch Archmage"
+    description: "Master of forbidden tomes, arcane portals, and eldritch relics. Commands the Necronomicon as if sanity were merely a suggestion."
+    characters: pl-lizard-shaman pl-cultist
+    items: {
+      it-opchest: 1
+      it-opportal: 1
+      it-necronomicon: 1
+      it-obsidianMirror: 1
+      it-wadjetEye: 1
+      it-opbag-arcana: 3
+    }
+    levels: [
+      {
+        statuses: st-polymath st-necronomicon st-occultVision st-dreamVisions st-healer st-op-arcanist
+        dice: dc-shaman-2 dc-shaman-2 dc-bloodCrown dc-support-2 dc-support-2 dc-defend-2 dc-attack-2 dc-attack-2
+      }
+    ]
+    variations: [
+      {
+        gender: female
+        sprite: ee_sprite_olivia.png
+        portrait: ee_face_olivia.png
+        miniSprite: ee_sprite_olivia_mini.png
+      }
+    ]
+  }
+
+  # 6. OP Tycoon — Master Scout, Diplomat & Treasure Magnate
+  {
+    id: sp-OP-6
+    extends: sp-op-base
+    name: "OP Tycoon"
+    title: "Grand Tycoon"
+    description: "Sees every pyramid from the shoreline, glides across every biome, buys out every harbor, and returns buried in golden fame."
+    characters: pl-trader pl-native-starting-scout anm-camel
+    items: {
+      it-opchest: 1
+      it-opglasses: 1
+      it-opradar: 1
+      it-pendulum-yendor: 1
+      it-abacus: 1
+      it-opbag-treasures: 3
+    }
+    levels: [
+      {
+        statuses: st-polymath st-bartering-4 st-journalist-4 st-blackMarket st-charismatic st-polyglot st-impetus st-waterproof st-desertExplorer st-arcticExplorer st-jungleExplorer st-climber st-op-tycoon
+        dice: dc-support-2 dc-support-2 dc-support-2 dc-defend-2 dc-defend-2 dc-attack-2 dc-attack-2 dc-general
+      }
+    ]
+    variations: [
+      {
+        gender: male
+        sprite: ee_sprite_lietu.png
+        portrait: ee_face_lietu.png
+        miniSprite: ee_sprite_lietu_mini.png
+      }
+    ]
+  }
+
+  # 7. OP Gunslinger — High-Tech Sharpshooter & Weapon Master
+  {
+    id: sp-OP-7
+    extends: sp-op-base
+    name: "OP Gunslinger"
+    title: "Deadeye Gunslinger"
+    description: "Walk softly and carry every improved rifle, shotgun, Tesla coil, and Loki cannon ever engineered."
+    health: 24
+    characters: pl-soldier-british pl-soldier-scottish
+    items: {
+      it-opchest: 1
+      it-teslaGun: 1
+      it-lokiGun: 1
+      it-rifle-improved: 1
+      it-shotgun-improved: 1
+      it-markedAmmo: 20
+      it-opbag-arsenal: 3
+    }
+    levels: [
+      {
+        statuses: st-polymath st-gunExpert st-tacticalMastery st-bulletHoarder st-combatSanity-4 st-healer st-op-gunslinger
+        dice: dc-attack-2 dc-attack-2 dc-rifle-improved dc-shotgun-improved dc-teslaGun dc-lokiGun dc-defend-2 dc-support-2
+      }
+    ]
+    variations: [
+      {
+        gender: female
+        sprite: ee_sprite_sockgarters.png
+        portrait: ee_face_sockgarters.png
+        miniSprite: ee_sprite_sockgarters_mini.png
+      }
+    ]
+  }
+
+  # 8. OP Alchemist — Master Mycologist, Botanist & Field Surgeon
+  {
+    id: sp-OP-8
+    extends: sp-op-base
+    name: "OP Alchemist"
+    title: "Grand Alchemist"
+    description: "Turns toxic mushrooms, wild herbs, and campfire stew into pure elixirs of immortality, euphoria, and unbreakable loyalty."
+    characters: pl-cook pl-native-starting-shaman anm-waterBuffalo
+    items: {
+      it-opchest: 1
+      it-opchoc: 1
+      it-firstAid: 10
+      it-mushroom-view: 10
+      it-mushroom-healing: 10
+      it-mushroom-capacity: 10
+      it-opbag-supplies: 2
+    }
+    levels: [
+      {
+        statuses: st-polymath st-healer st-cookSanity-4 st-mushroomSanity-4 st-cocaIncrease-4 st-whiskyIncrease-4 st-butterflyEnthusiast st-natureSanity st-op-alchemist
+        dice: dc-support-2 dc-support-2 dc-shaman-2 dc-defend-2 dc-defend-2 dc-feihong dc-attack-2 dc-attack-2
+      }
+    ]
+    variations: [
+      {
+        gender: hybrid
+        sprite: ee_sprite_aeryn.png
+        portrait: ee_face_aeryn.png
+        miniSprite: ee_sprite_aeryn_mini.png
+      }
+    ]
+  }
+
+  # ============================================================================
+  # SIGNATURE OP PERKS (Also unlockable as level-up perks between expeditions)
+  # ============================================================================
+  {
+    id: st-op-allrounder
+    extends: st-op-base
+    title: "OP Legend"
+    description: "Massive sanity, 10 extra combat rolls, +1 view distance, and restores your Master OP Chest if ever lost."
+    sprite: res_status_pureMind.png
+    bonus: { maxSanity: 150, combatRoll: 10, viewDist: 1.0 }
+  }
+
+  {
+    id: st-op-blaster
+    extends: st-op-base
+    title: "Master Blaster"
+    description: "+3 explosive blast radius, +2 view distance, +100 sanity, and restores your Master OP Chest if ever lost."
+    sprite: res_status_dynamite.png
+    bonus: { dynamiteBonus: 3, viewDist: 2.0, maxSanity: 100 }
+  }
+
+  {
+    id: st-op-dude
+    extends: st-op-base
+    title: "Totally OverPowered"
+    description: "+1.5 view distance, +150 sanity, 10 extra combat rolls, and restores your Master OP Chest if ever lost."
+    sprite: res_status_tacticalMastery.png
+    bonus: { viewDist: 1.5, maxSanity: 150, combatRoll: 10 }
+  }
+
+  {
+    id: st-op-beastmaster
+    extends: st-op-base
+    title: "Apex Beastmaster"
+    description: "+10 pack animal capacity, +6 max party size, +120 sanity, +50% health regen, and restores your Master OP Chest if ever lost."
+    sprite: res_status_animalWhisperer.png
+    bonus: { animalCapacity: 10, maxUnitCount: 6, maxSanity: 120, healthRegen: 0.5 }
+  }
+
+  {
+    id: st-op-arcanist
+    extends: st-op-base
+    title: "Eldritch Archmage"
+    description: "+200 sanity, +2 view distance, +5 stone circle reveal bonus, +6 combat rolls, and restores your Master OP Chest if ever lost."
+    sprite: res_status_necronomicon.png
+    bonus: { maxSanity: 200, viewDist: 2.0, stoneCircle: 5, combatRoll: 6 }
+  }
+
+  {
+    id: st-op-tycoon
+    extends: st-op-base
+    title: "Grand Tycoon"
+    description: "+2.5 view distance, +50% fame, +10 starting standing, -50% travel cost, +100% compass accuracy, and restores your Master OP Chest if ever lost."
+    sprite: res_status_standing.png
+    bonus: { viewDist: 2.5, fameScale: 0.5, startStanding: 10, compass: 1.0, tripCost: -0.5, maxSanity: 100 }
+  }
+
+  {
+    id: st-op-gunslinger
+    extends: st-op-base
+    title: "Deadeye Gunslinger"
+    description: "+10 gun damage, +12 combat rolls, +100 sanity, and restores your Master OP Chest if ever lost."
+    sprite: res_status_gunExpert.png
+    bonus: { gunDamage: 10, combatRoll: 12, maxSanity: 100 }
+  }
+
+  {
+    id: st-op-alchemist
+    extends: st-op-base
+    title: "Grand Alchemist"
+    description: "+50 mushroom sanity, +30 cooked meat sanity, +100% health regen, +150 sanity, +10 loyalty, and restores your Master OP Chest if ever lost."
+    sprite: res_status_mushroom.png
+    bonus: { mushroomSanity: 50, cookSanity: 30, healthRegen: 1.0, maxSanity: 150, loyalty: 10 }
+  }
 ]
